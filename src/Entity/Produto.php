@@ -36,6 +36,9 @@ class Produto
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     private ?string $valor = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $imagemUrl = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -123,5 +126,22 @@ class Produto
         $this->valor = $valor;
 
         return $this;
+    }
+
+    public function getImagemUrl(): ?string
+    {
+        return $this->imagemUrl;
+    }
+
+    public function setImagemUrl(?string $imagemUrl): static
+    {
+        $this->imagemUrl = $imagemUrl;
+
+        return $this;
+    }
+
+     public function isDisponivel(): bool
+    {
+        return $this->quantidadeDisponivel > 0;
     }
 }

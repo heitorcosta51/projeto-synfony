@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ loja_nome }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex flex-column min-vh-100">
+        <div class="border-bottom mb-2">
+            <div class="container">
+                <header class="d-flex flex-wrap justify-content-center align-items-center py-3">
+                    <a href="{{ path('loja_vitrine') }}" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                        <img src="{{ asset('images/logo-hdez.png') }}" alt="{{ loja_nome }}" class="logo-loja">
+                    </a>
+                    <ul class="nav nav-pills d-flex align-items-center menu-topo">
+                        <li class="nav-item"><a href="{{ path('loja_vitrine') }}" class="nav-link">Início</a></li>
+                        {# Só o lojista logado vê o atalho para o painel #}
+                        {% if is_granted('ROLE_USER') %}
+                            <li class="nav-item"><a href="{{ path('app') }}" class="nav-link">Painel</a></li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a href="{{ path('loja_carrinho') }}" class="btn btn-tema ms-3">
+                                Carrinho ({{ carrinho_service.totalItens }})
+                            </a>
+                        </li>
+                    </ul>
+                </header>
+            </div>
+        </div>
+
+        <main class="container py-4 flex-grow-1">
+            {{ include('mensagens.html.twig') }}
+
+            {% block conteudo %}{% endblock %}
+        </main>
+
+        <footer class="border-top py-3 mt-5 text-center text-body-secondary">
+            © {{ 'now'|date('Y') }} {{ loja_nome }}
+        </footer>
+    </div>
+{% endblock %}

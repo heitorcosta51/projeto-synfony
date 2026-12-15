@@ -5,12 +5,13 @@
 {% block conteudo %}
     <h1>Produtos</h1>
 
-    <a href="{{ path('cadastrar_produto') }}" class="btn btn-primary mb-3">Novo produto</a>
+    <a href="{{ path('cadastrar_produto') }}" class="btn btn-tema mb-3">Novo produto</a>
 
-    <table class="table">
+    <table class="table align-middle tabela-painel">
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Imagem</th>
                 <th>Nome</th>
                 <th>Categoria</th>
                 <th>Estoque</th>
@@ -22,18 +23,25 @@
             {% for produto in produtos %}
                 <tr>
                     <td>{{ produto.id }}</td>
+                    <td>
+                        {% if produto.imagemUrl %}
+                            <img src="{{ produto.imagemUrl }}" alt="{{ produto.nome }}" width="60" height="60" class="painel-miniatura">
+                        {% else %}
+                            <span class="text-muted">Sem imagem</span>
+                        {% endif %}
+                    </td>
                     <td>{{ produto.nome }}</td>
                     <td>{{ produto.categoria.nome }}</td>
                     <td>{{ produto.quantidadeDisponivel }}</td>
                     <td>R$ {{ produto.valor|number_format(2, ',', '.') }}</td>
                     <td>
                         <form action="{{ path('adicionar_produto', {id: produto.id}) }}" method="POST" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-success">+1</button>
+                            <button type="submit" class="btn btn-sm btn-outline-tema">+1</button>
                         </form>
                         <form action="{{ path('vender_produto', {id: produto.id}) }}" method="POST" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-outline-warning">Vender</button>
+                            <button type="submit" class="btn btn-sm btn-outline-tema">Vender</button>
                         </form>
-                        <a href="{{ path('editar_produto', {id: produto.id}) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a href="{{ path('editar_produto', {id: produto.id}) }}" class="btn btn-sm btn-outline-tema">Editar</a>
                         <form action="{{ path('remover_produto', {id: produto.id}) }}" method="POST" class="d-inline" onsubmit="return confirm('Deseja excluir este produto?')">
                             <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
                         </form>
@@ -41,7 +49,7 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="6">Nenhum produto cadastrado.</td>
+                    <td colspan="7">Nenhum produto cadastrado.</td>
                 </tr>
             {% endfor %}
         </tbody>

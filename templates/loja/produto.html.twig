@@ -1,0 +1,55 @@
+{% extends 'loja/base_loja.html.twig' %}
+
+{% block title %}{{ produto.nome }} - {{ loja_nome }}{% endblock %}
+
+{% block conteudo %}
+    <a href="{{ path('loja_vitrine') }}" class="d-inline-block mb-3 detalhe-voltar">← Voltar para a loja</a>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="detalhe-imagem">
+                <img
+                    src="{{ produto.imagemUrl ?: 'https://placehold.co/600x600?text=Sem+imagem' }}"
+                    class="img-fluid w-100"
+                    alt="{{ produto.nome }}"
+                >
+            </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <div>
+                <span class="detalhe-categoria mb-2">{{ produto.categoria.nome }}</span>
+            </div>
+            <h1 class="mt-2">{{ produto.nome }}</h1>
+
+            <p class="detalhe-preco mb-1">R$ {{ produto.valor|number_format(2, ',', '.') }}</p>
+
+            {% if produto.quantidadeDisponivel > 0 %}
+                <p class="detalhe-estoque text-success">{{ produto.quantidadeDisponivel }} unidade(s) disponível(is)</p>
+            {% else %}
+                <p class="detalhe-estoque text-danger fw-bold">Produto esgotado</p>
+            {% endif %}
+
+            {% if produto.descricao %}
+                <p class="detalhe-descricao my-4">{{ produto.descricao|nl2br }}</p>
+            {% endif %}
+
+            {% if produto.disponivel %}
+                <form method="post" action="{{ path('loja_carrinho_adicionar', {id: produto.id}) }}" class="d-flex gap-2">
+                    <input type="number" name="quantidade" value="1" min="1" max="{{ produto.quantidadeDisponivel }}"
+                           class="form-control form-control-lg" style="max-width: 110px;">
+                    <button type="submit" class="btn btn-tema btn-lg flex-grow-1 detalhe-botao">
+                        Adicionar ao carrinho
+                    </button>
+                </form>
+            {% else %}
+                <button type="button" class="btn btn-tema btn-lg w-100 detalhe-botao" disabled>Esgotado</button>
+            {% endif %}
+
+            {# Atalho só para o lojista logado: abre a edição no painel #}
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('editar_produto', {id: produto.id}) }}" class="btn btn-outline-secondary mt-3">Editar produto</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
